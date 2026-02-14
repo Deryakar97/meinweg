@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derya's Deutsch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Arka plan kabarcıkları -->
+<div class="bubbles"></div>
+
+<!-- Başlık ve bayrak -->
+<header>
+  <h1>Derya's Deutsch <img src="germany-flag.png" alt="Alman Bayrağı" class="flag"></h1>
+</header>
+
+<!-- Hamburger Menü -->
+<div class="hamburger" onclick="toggleMenu()">☰</div>
+<nav id="sideMenu" class="side-menu">
+  <ul>
+    <li><a href="#home" onclick="closeMenu()">Ana Sayfa</a></li>
+    <li><a href="#about" onclick="closeMenu()">Hakkımda</a></li>
+    <li><a href="#a1" onclick="closeMenu()">A1 Almanca</a></li>
+    <li><a href="#kaynaklar" onclick="closeMenu()">Kaynaklar</a></li>
+  </ul>
+</nav>
+
+<!-- Ana Sayfa -->
+<section id="home">
+  <div class="card">
+    <div class="card-title">Günün Motivasyonu</div>
+    <div class="goal">Dil öğrenmek, dalış gibidir!</div>
+  </div>
+</section>
+
+<!-- Hakkımda -->
+<section id="about" class="about-section">
+  <h2>Hakkımda</h2>
+  <p>
+    Merhaba, ben Derya! Almanca öğrenmeye tutkuyla devam ediyorum ve öğrendiklerimi paylaşmak için bu siteyi hazırladım.<br>
+    Burada kelimeler, cümleler ve kaynaklarla Almanca öğrenmek eğlenceli hale geliyor.
+  </p>
+</section>
+
+<!-- A1 Almanca -->
+<section id="a1">
+  <h2>A1 Almanca</h2>
+  <div id="kelimeler">
+    <div class="word-card der" onclick="speak('der Tisch')">der Tisch – Masa</div>
+    <div class="word-card die" onclick="speak('die Tür')">die Tür – Kapı</div>
+    <div class="word-card das" onclick="speak('das Haus')">das Haus – Ev</div>
+    <div class="word-card other" onclick="speak('der Hund')">der Hund – Köpek</div>
+  </div>
+
+  <div id="cumleler">
+    <div class="word-card other" onclick="speak('Ich habe Hunger.')">Ich habe Hunger. – Açım.</div>
+    <div class="word-card other" onclick="speak('Wie geht es dir?')">Wie geht es dir? – Nasılsın?</div>
+  </div>
+</section>
+
+<!-- Kaynaklar -->
+<section id="kaynaklar">
+  <h2>Kaynaklar</h2>
+  <div class="source-card"><a href="https://www.youtube.com/@begibegi" target="_blank">YouTube – Begibegi</a></div>
+  <div class="source-card"><a href="https://www.duolingo.com/course/de/tr/Learn-German" target="_blank">Duolingo</a></div>
+  <div class="source-card"><a href="https://www.hellotalk.com/" target="_blank">HelloTalk</a></div>
+</section>
+
+<script>
+// Hamburger Menü
+function toggleMenu() {
+  document.getElementById('sideMenu').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('sideMenu').classList.remove('open');
+}
+
+// Kelime ve cümle sesli okuma
+function speak(text){
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'de-DE';
+  speechSynthesis.speak(utter);
+}
+</script>
+
+</body>
+</html>
