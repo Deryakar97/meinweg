@@ -1,0 +1,114 @@
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: #7fdbff;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Kabarcıklar */
+.bubbles {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top:0;
+  left:0;
+  z-index: -1;
+  background: radial-gradient(circle at bottom, #7fdbff 0%, #00bfff 100%);
+}
+
+/* Başlık */
+header {
+  text-align:center;
+  padding:20px 0;
+}
+header h1 {
+  font-size:2.5em;
+}
+header .flag {
+  width:40px;
+  vertical-align:middle;
+  margin-left:10px;
+}
+
+/* Hamburger Menü */
+.hamburger {
+  position:fixed;
+  top:20px;
+  right:20px;
+  font-size:2em;
+  cursor:pointer;
+  z-index:100;
+}
+.side-menu {
+  position:fixed;
+  top:0;
+  right:-250px;
+  width:250px;
+  height:100%;
+  background: rgba(0,0,50,0.95);
+  transition:0.3s;
+  padding-top:60px;
+}
+.side-menu.open { right:0; }
+.side-menu ul { list-style:none; padding:0; }
+.side-menu ul li { padding:10px 20px; }
+.side-menu a { color:#fff; text-decoration:none; }
+
+/* Kartlar */
+.card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(6px);
+  padding:20px;
+  margin:20px auto;
+  max-width:600px;
+  border-radius:16px;
+  text-align:center;
+}
+.card-title { font-size:1.5em; margin-bottom:10px; }
+
+/* Hakkımda */
+.about-section {
+  background: rgba(255,255,255,0.1);
+  padding:30px;
+  margin:20px auto;
+  max-width:800px;
+  border-radius:16px;
+  text-align:center;
+}
+
+/* Kelime ve Cümle Kartları */
+.word-card {
+  padding:10px 15px;
+  margin:8px 5px;
+  border-radius:12px;
+  color:white;
+  cursor:pointer;
+  font-weight:500;
+  display:inline-block;
+  transition:0.2s;
+}
+.word-card:hover { transform: scale(1.05); }
+.word-card.der { background:#0ea5e9; }
+.word-card.die { background:#f472b6; }
+.word-card.das { background:#facc15; color:black; }
+.word-card.other { background:#9ca3af; }
+
+/* Kaynaklar */
+.source-card a {
+  display:block;
+  padding:10px 15px;
+  margin:5px 0;
+  border-radius:12px;
+  background:#0ea5e9;
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  transition:0.2s;
+}
+.source-card a:hover { background:#0284c7; }
+
+/* Responsive */
+@media screen and (max-width:768px){
+  .word-card { display:block; margin:8px auto; }
+}
